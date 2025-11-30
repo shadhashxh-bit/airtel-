@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtel Prototype App</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: #e40000;
+            padding: 18px;
+            color: white;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: #e40000;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            border: none;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #ccc;
+        }
+
+        .bottom-nav div {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #rechargeScreen, #menuScreen {
+            display: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+    </style>
+
+    <script>
+        function showScreen(screen) {
+            document.getElementById("homeScreen").style.display = "none";
+            document.getElementById("rechargeScreen").style.display = "none";
+            document.getElementById("menuScreen").style.display = "none";
+
+            document.getElementById(screen).style.display = "block";
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="header">Airtel Prototype</div>
+
+    <!-- HOME SCREEN -->
+    <div id="homeScreen" class="container">
+        <div class="card">
+            <h2>Your Number</h2>
+            <p><strong>+91 98765 43210</strong></p>
+        </div>
+
+        <div class="card">
+            <h3>Data Balance</h3>
+            <p>1.5 GB / day</p>
+        </div>
+
+        <button class="btn" onclick="showScreen('rechargeScreen')">Recharge Now</button>
+    </div>
+
+
+    <!-- RECHARGE SCREEN -->
+    <div id="rechargeScreen" class="container">
+        <h2>Recharge</h2>
+        <input type="text" placeholder="Enter Amount">
+        <button class="btn">Proceed to Pay</button>
+        <button class="btn" style="background: #555;" onclick="showScreen('homeScreen')">Back</button>
+    </div>
+
+
+    <!-- MENU SCREEN -->
+    <div id="menuScreen" class="container">
+        <h2>Menu</h2>
+        <div class="card">Settings</div>
+        <div class="card">Help & Support</div>
+        <div class="card">About Airtel</div>
+
+        <button class="btn" style="background: #555;" onclick="showScreen('homeScreen')">Back</button>
+    </div>
+
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <div onclick="showScreen('homeScreen')">Home</div>
+        <div onclick="showScreen('rechargeScreen')">Recharge</div>
+        <div onclick="showScreen('menuScreen')">Menu</div>
+    </div>
+
+</body>
+</html>
